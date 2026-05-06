@@ -1,0 +1,7 @@
+[build-system]
+requires = [
+    "pybind11>2.10",
+    "wheel",
+    "setuptools>64",
+    ]
+build-backend = "setuptools.build_meta"
