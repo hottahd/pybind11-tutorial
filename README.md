@@ -66,7 +66,7 @@ pybind11-tutorial/
 repository を clone:
 
 ```bash
-git clone https://github.com/<your-account>/pybind11-tutorial.git
+git clone https://github.com/hottahd/pybind11-tutorial.git
 cd pybind11-tutorial
 ```
 
