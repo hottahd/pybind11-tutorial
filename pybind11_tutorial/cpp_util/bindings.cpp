@@ -1,6 +1,7 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/numpy.h>
 #include "add.hpp"
+#include "multiply.hpp"
 #include <string>
 
 namespace py = pybind11;
@@ -31,4 +32,18 @@ PYBIND11_MODULE(cpp_util, m)
           The array with the constant added to each element.
       )doc");
     // clang-format on
+
+    m.def("multiply", &multiply, R"doc(
+    Multiply two arrays element-wise.
+    Parameters
+    ----------
+    x_np : numpy.ndarray
+        The first input array.
+    y_np : numpy.ndarray
+        The second input array.
+    Returns
+    -------
+    numpy.ndarray
+        The element-wise product of the two input arrays.
+    )doc");
 }

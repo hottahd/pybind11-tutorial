@@ -12,11 +12,6 @@ ext_modules = [
 
 setup(
     name="pybind11_tutorial",
-    use_scm_version={
-        "root": ".",
-        "relative_to": __file__,
-    },
-    setup_requires=["setuptools_scm"],
     packages=find_packages(
         include=["pybind11_tutorial", "pybind11_tutorial.*"]
     ),  # 対象パッケージを指定

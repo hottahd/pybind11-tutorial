@@ -10,6 +10,7 @@ pybind11 を用いて、Python から C++ を呼び出す方法を学ぶため�
 - Python extension module の作り方
 - NumPy 配列を C++ に渡す方法
 - C++ class を Python から使う方法
+- C++ function を Python から呼び出す方法
 - `pip install -e .` を用いた package 開発
 
 ---
@@ -24,6 +25,7 @@ pybind11-tutorial/
     ├── __init__.py
     └── cpp_util/
         ├── add.hpp
+        ├── multiply.cpp
         ├── bindings.cpp
         └── view_array.hpp
 ```
@@ -35,6 +37,9 @@ pybind11-tutorial/
 
 - `add.hpp`
   - tutorial 用の簡単な C++ class
+
+- `multiply.cpp`
+  - NumPy array 同士の要素積を計算する関数
 
 - `view_array.hpp`
   - NumPy array を C++ から扱う helper
@@ -136,6 +141,40 @@ py::class_<ADD>(m, "ADD")
 
 ---
 
+## Function binding example
+
+`multiply.cpp` では、2つの NumPy array の要素積を計算する関数を定義しています。
+
+Python 側:
+
+```python
+x = np.array([1.0, 2.0, 3.0])
+y = np.array([10.0, 20.0, 30.0])
+
+z = cpp_util.multiply(x, y)
+
+print(z)
+```
+
+Expected output:
+
+```text
+[10. 40. 90.]
+```
+
+C++ 側:
+
+```cpp
+py::array_t<double> multiply(...)
+```
+
+のように通常の C++ function を定義し、pybind11 を用いて Python から呼び出せるようにします。
+
+---
+
+
+---
+
 ## 開発時の注意
 
 C++ file を変更した場合は再 install が必要です。
@@ -190,4 +229,3 @@ py::array_t<double>
 を return type にする必要があります。
 
 ---
-
